@@ -455,6 +455,12 @@ jobs:
         working-directory: ${{ github.workspace }}/terraform-kayobe-multinode
         if: inputs.upgrade != 'none'
 
+      - name: Run StackHPC cloud tests
+        run: |
+          source venv/bin/activate &&
+          ansible-playbook -v -i ansible/inventory.yml ansible/deploy-openstack.yml -e multinode_command=run_sct
+        working-directory: ${{ github.workspace }}/terraform-kayobe-multinode
+
       - name: Run oslo-config-validator
         working-directory: ${{ github.workspace }}/terraform-kayobe-multinode
         run: |
